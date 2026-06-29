@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>SCADA Web - Planta de Nivel</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <h2>SCADA WEB</h2>
+      <a href="index.html" class="active">Dashboard</a>
+      <button class="btn-control" onclick="abrirHMI()">Control de Planta</button>
+      <a href="sensores.html">sensores</a>
+      <a href="mediciones.html">mediciones</a>
+      <a href="actuadores.html">actuadores</a>
+      <a href="eventos.html">eventos</a>
+      <a href="reportes.html">reportes</a>
+    </aside>
+
+    <main class="main">
+      <section class="header">
+        <h1>Planta de Nivel de Líquido</h1>
+        <p>Monitoreo general del sistema conectado al PLC MicroLogix 1100.</p>
+      </section>
+
+      <section class="cards">
+        <div class="card">
+          <h3>Nivel actual</h3>
+          <p class="blue">256 mm</p>
+        </div>
+
+        <div class="card">
+          <h3>Set Point</h3>
+          <p class="red">250 mm</p>
+        </div>
+
+        <div class="card">
+          <h3>Presión</h3>
+          <p class="yellow">2489 Pa</p>
+        </div>
+
+        <div class="card">
+          <h3>Estado sensores</h3>
+          <p class="green">SW1 / SW2</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Control del proceso</h2>
+        <p>Presiona el botón para abrir la HMI desarrollada en Python.</p>
+        <button class="btn-control" onclick="abrirHMI()">Control de Planta</button>
+      </section>
+
+      <section class="panel">
+        <h2>Tendencia de nivel</h2>
+        <div class="graph-placeholder">
+          Gráfica de nivel y set point
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+  function abrirHMI() {
+    window.open("http://127.0.0.1:5000/abrir-hmi", "_blank");
+  }
+</script>
+
+</body>
+</html>

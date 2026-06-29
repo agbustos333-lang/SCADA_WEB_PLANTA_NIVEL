@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mediciones - SCADA Web</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h2>SCADA WEB</h2>
+    <a href="index.html">Dashboard</a>
+    <button class="btn-control" onclick="abrirHMI()">Control de Planta</button>
+    <a href="sensores.html">Sensores</a>
+    <a href="mediciones.html" class="active">Mediciones</a>
+    <a href="actuadores.html">Actuadores</a>
+    <a href="eventos.html">Eventos</a>
+    <a href="reportes.html">Reportes</a>
+  </aside>
+
+  <main class="main">
+    <section class="header">
+      <h1>Historial de mediciones</h1>
+      <p>Registros obtenidos de los sensores de la planta de nivel.</p>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <h3>Total registros</h3>
+        <p class="blue">508</p>
+      </div>
+
+      <div class="card">
+        <h3>Último nivel</h3>
+        <p class="blue">256 mm</p>
+      </div>
+
+      <div class="card">
+        <h3>Última presión</h3>
+        <p class="yellow">2489 Pa</p>
+      </div>
+
+      <div class="card">
+        <h3>Periodo</h3>
+        <p class="green">5 s</p>
+      </div>
+    </section>
+
+    <section class="table-panel">
+      <h2>Últimas mediciones</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Fecha/Hora</th>
+            <th>Sensor</th>
+            <th>Valor</th>
+            <th>Unidad</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-mediciones">
+          
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+</div>
+
+<script>
+function abrirHMI() {
+  window.open("http://127.0.0.1:5000/abrir-hmi", "_blank");
+}
+
+function cargarMediciones() {
+  fetch("http://127.0.0.1:5000/api/mediciones")
+    .then(response => response.json())
+    .then(data => {
+      console.log(data);
+
+      const tabla = document.getElementById("tabla-mediciones");
+      tabla.innerHTML = "";
+
+      data.forEach(m => {
+        tabla.innerHTML += `
+          <tr>
+            <td>${m.idMedicion}</td>
+            <td>${m.fecha_hora}</td>
+            <td>${m.tipo}</td>
+            <td>${m.valor}</td>
+            <td>${m.unidad}</td>
+          </tr>
+        `;
+      });
+    })
+    .catch(error => {
+      console.error("Error al cargar mediciones:", error);
+    });
+}
+
+cargarMediciones();
+setInterval(cargarMediciones, 5000);
+</script>
+
+</body>
+</html>

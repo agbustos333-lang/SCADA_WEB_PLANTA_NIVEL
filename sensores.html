@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sensores - SCADA Web</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h2>SCADA WEB</h2>
+    <a href="index.html">Dashboard</a>
+    <button class="btn-control" onclick="abrirHMI()">Control de Planta</button>
+    <a href="sensores.html" class="active">Sensores</a>
+    <a href="mediciones.html">Mediciones</a>
+    <a href="actuadores.html">Actuadores</a>
+    <a href="eventos.html">Eventos</a>
+    <a href="reportes.html">Reportes</a>
+  </aside>
+
+  <main class="main">
+    <section class="header">
+      <h1>Sensores de la planta</h1>
+      <p>Listado de sensores conectados al PLC MicroLogix 1100.</p>
+    </section>
+
+    <section class="table-panel">
+      <h2>Tabla de sensores</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Código PLC</th>
+            <th>Sensor</th>
+            <th>Unidad</th>
+            <th>Ubicación</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-sensores">
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+</div>
+
+<script>
+  function abrirHMI() {
+    window.open("http://127.0.0.1:5000/abrir-hmi", "_blank");
+  }
+</script>
+
+
+<script>
+function abrirHMI() {
+  window.open("http://127.0.0.1:5000/abrir-hmi", "_blank");
+}
+
+fetch("http://127.0.0.1:5000/api/sensores")
+.then(response => response.json())
+.then(data => {
+  const tabla = document.getElementById("tabla-sensores");
+  tabla.innerHTML = "";
+
+  data.forEach(s => {
+    tabla.innerHTML += `
+      <tr>
+        <td>${s.codigo}</td>
+        <td>${s.tipo}</td>
+        <td>${s.unidad}</td>
+        <td>${s.ubicacion}</td>
+        <td><span class="badge badge-ok">Activo</span></td>
+      </tr>
+    `;
+  });
+})
+.catch(error => {
+  console.error("Error al cargar sensores:", error);
+});
+</script>
+
+
+
+</body>
+</html>

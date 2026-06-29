@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Actuadores - SCADA Web</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h2>SCADA WEB</h2>
+    <a href="index.html">Dashboard</a>
+    <button class="btn-control" onclick="abrirHMI()">Control de Planta</button>
+    <a href="sensores.html">Sensores</a>
+    <a href="mediciones.html">Mediciones</a>
+    <a href="actuadores.html" class="active">Actuadores</a>
+    <a href="eventos.html">Eventos</a>
+    <a href="reportes.html">Reportes</a>
+  </aside>
+
+  <main class="main">
+    <section class="header">
+      <h1>Actuadores de la planta</h1>
+      <p>Elementos que ejecutan acciones físicas dentro del proceso.</p>
+    </section>
+
+    <section class="table-panel">
+      <h2>Tabla de actuadores</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Tipo</th>
+            <th>Función</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>P-101</td>
+            <td>Bomba</td>
+            <td>Impulsar agua hacia el tanque</td>
+            <td><span class="badge badge-ok">Encendida</span></td>
+          </tr>
+          <tr>
+            <td>V-101</td>
+            <td>Válvula</td>
+            <td>Control de entrada de agua</td>
+            <td><span class="badge badge-ok">Abierta</span></td>
+          </tr>
+          <tr>
+            <td>V-102</td>
+            <td>Válvula</td>
+            <td>Control secundario de entrada</td>
+            <td><span class="badge badge-off">Cerrada</span></td>
+          </tr>
+          <tr>
+            <td>D-101</td>
+            <td>Válvula de descarga</td>
+            <td>Salida inferior del tanque</td>
+            <td><span class="badge badge-off">Cerrada</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+</div>
+
+<script>
+  function abrirHMI() {
+    window.open("http://127.0.0.1:5000/abrir-hmi", "_blank");
+  }
+</script>
+
+</body>
+</html>

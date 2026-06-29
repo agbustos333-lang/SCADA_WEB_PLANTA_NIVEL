@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Eventos - SCADA Web</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h2>SCADA WEB</h2>
+    <a href="index.html">Dashboard</a>
+    <button class="btn-control" onclick="abrirHMI()">Control de Planta</button>
+    <a href="sensores.html">Sensores</a>
+    <a href="mediciones.html">Mediciones</a>
+    <a href="actuadores.html">Actuadores</a>
+    <a href="eventos.html" class="active">Eventos</a>
+    <a href="reportes.html">Reportes</a>
+  </aside>
+
+  <main class="main">
+    <section class="header">
+      <h1>Eventos del sistema</h1>
+      <p>Registro de alarmas, cambios de estado y sucesos importantes.</p>
+    </section>
+
+    <section class="table-panel">
+      <h2>Historial de eventos</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha/Hora</th>
+            <th>Evento</th>
+            <th>Descripción</th>
+            <th>Severidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2026-06-25 16:20:10</td>
+            <td>Sistema iniciado</td>
+            <td>El operador inició la planta desde la HMI.</td>
+            <td><span class="badge badge-ok">Normal</span></td>
+          </tr>
+          <tr>
+            <td>2026-06-25 16:21:35</td>
+            <td>SW1 activado</td>
+            <td>Sensor vibratorio superior detectó presencia de nivel.</td>
+            <td><span class="badge badge-warn">Advertencia</span></td>
+          </tr>
+          <tr>
+            <td>2026-06-25 16:22:40</td>
+            <td>Presión registrada</td>
+            <td>Presión medida dentro del rango esperado.</td>
+            <td><span class="badge badge-ok">Normal</span></td>
+          </tr>
+          <tr>
+            <td>2026-06-25 16:23:10</td>
+            <td>Nivel cercano al set point</td>
+            <td>El nivel llegó a 256 mm con set point de 250 mm.</td>
+            <td><span class="badge badge-warn">Advertencia</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+</div>
+
+<script>
+  function abrirHMI() {
+    window.open("http://127.0.0.1:5000/abrir-hmi", "_blank");
+  }
+</script>
+
+</body>
+</html>

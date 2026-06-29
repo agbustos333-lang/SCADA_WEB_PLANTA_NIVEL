@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reportes - SCADA Web</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h2>SCADA WEB</h2>
+    <a href="index.html">Dashboard</a>
+    <button class="btn-control" onclick="abrirHMI()">Control de Planta</button>
+    <a href="sensores.html">Sensores</a>
+    <a href="mediciones.html">Mediciones</a>
+    <a href="actuadores.html">Actuadores</a>
+    <a href="eventos.html">Eventos</a>
+    <a href="reportes.html" class="active">Reportes</a>
+  </aside>
+
+  <main class="main">
+    <section class="header">
+      <h1>Reportes del sistema</h1>
+      <p>Resumen general de operación de la planta de nivel.</p>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <h3>Reporte diario</h3>
+        <p class="blue">Activo</p>
+      </div>
+
+      <div class="card">
+        <h3>Mediciones</h3>
+        <p class="green">508</p>
+      </div>
+
+      <div class="card">
+        <h3>Alarmas</h3>
+        <p class="yellow">2</p>
+      </div>
+
+      <div class="card">
+        <h3>Estado planta</h3>
+        <p class="green">Normal</p>
+      </div>
+    </section>
+
+    <section class="table-panel">
+      <h2>Tipos de reportes</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Reporte</th>
+            <th>Contenido</th>
+            <th>Formato</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Reporte de sensores</td>
+            <td>Listado de sensores y estado actual</td>
+            <td>Tabla / PDF</td>
+            <td><span class="badge badge-ok">Disponible</span></td>
+          </tr>
+          <tr>
+            <td>Reporte de mediciones</td>
+            <td>Historial de nivel, presión y sensores digitales</td>
+            <td>CSV / PDF</td>
+            <td><span class="badge badge-ok">Disponible</span></td>
+          </tr>
+          <tr>
+            <td>Reporte de eventos</td>
+            <td>Alarmas y cambios importantes del sistema</td>
+            <td>Tabla / PDF</td>
+            <td><span class="badge badge-warn">Pendiente</span></td>
+          </tr>
+          <tr>
+            <td>Reporte general</td>
+            <td>Resumen de operación de la planta de nivel</td>
+            <td>PDF</td>
+            <td><span class="badge badge-warn">Pendiente</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+</div>
+
+<script>
+  function abrirHMI() {
+    window.open("http://127.0.0.1:5000/abrir-hmi", "_blank");
+  }
+</script>
+
+</body>
+</html>

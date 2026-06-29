@@ -1,0 +1,170 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080a0e;
+  color: #f1f5f9;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: #10141c;
+  padding: 25px;
+  border-right: 1px solid #334155;
+}
+
+.sidebar h2 {
+  color: #38bdf8;
+  margin-bottom: 30px;
+}
+
+.sidebar a {
+  display: block;
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: #1e293b;
+  color: #38bdf8;
+}
+
+.main {
+  padding: 30px;
+}
+
+.header {
+  margin-bottom: 25px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: #111827;
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid #334155;
+}
+
+.card h3 {
+  color: #94a3b8;
+  font-size: 15px;
+}
+
+.card p {
+  font-size: 28px;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+.blue { color: #38bdf8; }
+.red { color: #ef4444; }
+.green { color: #22c55e; }
+.yellow { color: #facc15; }
+
+.panel {
+  margin-top: 25px;
+  background: #111827;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 25px;
+}
+
+.btn-control {
+  display: inline-block;
+  margin-top: 18px;
+  background: #22c55e;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn-control:hover {
+  background: #16a34a;
+}
+
+.graph-placeholder {
+  margin-top: 20px;
+  height: 260px;
+  border: 2px dashed #334155;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #94a3b8;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.table-panel {
+  margin-top: 25px;
+  background: #111827;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 25px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 18px;
+}
+
+th, td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #334155;
+}
+
+th {
+  color: #38bdf8;
+}
+
+.badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.badge-ok {
+  background: #14532d;
+  color: #22c55e;
+}
+
+.badge-off {
+  background: #7f1d1d;
+  color: #ef4444;
+}
+
+.badge-warn {
+  background: #713f12;
+  color: #facc15;
+}
